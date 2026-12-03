@@ -2,6 +2,8 @@
 
 **Sitio del curso: https://rayalucaria.org/fdd_o26/**
 
+**Aviso: la clase del martes 10 de noviembre, 19:00–20:30, es en línea** (la red del ITAM fue hackeada): https://meet.google.com/grp-msku-yac
+
 Este repositorio es la fuente del sitio. No es una copia de respaldo: el sitio se
 construye a partir de estos archivos en cada push a `main`, así que lo que lees en
 la web y lo que está aquí son la misma cosa vista de dos maneras.
@@ -23,9 +25,10 @@ Las entregas anteriores a esa fecha fueron por Canvas.
 Hay dos excepciones al horario en todo el semestre: el **jueves 17 de
 septiembre** y el **jueves 1 de octubre**, las dos de **19:00 a 20:00**.
 
-Los tres días sin clase del semestre son el **martes 15 de septiembre**, el
-**martes 3 de noviembre** y el **martes 17 de noviembre** (descanso obligatorio
-del ITAM). El calendario completo, con el tema de cada sesión y las fechas de entrega, está en
+El único día sin clase del semestre es el **martes 15 de septiembre**. El asueto
+del **2 de noviembre** y el descanso obligatorio del **16 de noviembre** (del
+ITAM) caen en lunes y no afectan al curso: hay clase los martes 3 y 17 de
+noviembre. El calendario completo, con el tema de cada sesión y las fechas de entrega, está en
 [el calendario del sitio](https://rayalucaria.org/fdd_o26/_raya/schedule/).
 
 ## Evaluación
