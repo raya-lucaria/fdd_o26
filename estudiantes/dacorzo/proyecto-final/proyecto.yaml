@@ -1,5 +1,5 @@
 proyecto: scout
-titulo: Scout: plataforma de busqueda de empleo para estudiantes
+titulo: "Scout: plataforma de busqueda de empleo para estudiantes"
 repo: https://github.com/dacorzo/scout
 demo: https://scout-students.onrender.com, https://scout-frontend-0iou.onrender.com            # puede estar fuera de GitHub
 equipo: [dacorzo, jpmedinae]
