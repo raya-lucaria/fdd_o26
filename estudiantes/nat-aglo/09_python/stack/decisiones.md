@@ -6,15 +6,10 @@ Al menos tres filas. El patrón es uno de los ocho de la página «Patrones y
 el stack escrito».
 
 | Qué cambié | Por qué | Qué patrón |
-|pd.Series con índices de pandas por pl.DataFrame de Polars|pandas usa su formato propio, por lo cual cuando una libreria externa necesita
-leer sus datos, ocupa reservar espacio, copiar y convertirlos para acceder a ellos. Polars guarda sus columnas usando el estandar Apache
-Arrow, por tanto si otra herramienta que comparte el estandar quieren leer los datos podran hacerlo con zero-copys (leen directamente).|
-Compartir vs copiar|
-|df.apply(..., axis=1) por pl.col("cantidad") * pl.col("precio"|df.apply obliga al interprete de python a recorrer cada fila, construir un 
-objeto pd.Series y llamar a la funcion lambda. Polars no hace la multiplicacion fila por fila, sino define una expresion abstracta y se la
-entrega a su motor Rust, aprovechando vectorizacion y multihilo.| Fuera del intérprete es rápido|
-|Venta(**fila) por Venta.model_validate(fila)|Comprobar que un dato sea valido requiere tiempo, CPU y memoria. La solucion: validar 
-estricta y unicamente al inicio (en validar()) asegurandole al resto de las funciones la entrada de datos correctos. |Más garantías, más costo|
+| --- | --- | --- |
+| `pd.Series` de Pandas por `pl.DataFrame` de Polars | Polars utiliza el formato columnar de Apache Arrow, lo cual permite compartir datos con otras herramientas compatibles sin copiarlos cuando es posible. | Compartir vs copiar |
+| `df.apply(..., axis=1)` por `pl.col("cantidad") * pl.col("precio")` | Con `apply`, Python ejecuta una función por cada fila. En Polars se define una expresión que ejecuta su motor en Rust, aprovechando la vectorización y el paralelismo. | Fuera del intérprete es rápido |
+| `Venta(**fila).dict()` por `Venta.model_validate(fila).model_dump()` y un contrato que exige una cantidad entera positiva. | Valido explícitamente cada diccionario con Pydantic v2 antes de realizar las agregaciones. Esto permite rechazar cantidades nulas, negativas o iguales a cero y trabajar únicamente con ventas válidas. | Más garantías, más costo |
 
 ## Salida de pytest
 
@@ -27,9 +22,9 @@ collected 3 items
 
 test_practica.py::test_fila_buena_se_convierte PASSED                                                                                     [ 33%]
 test_practica.py::test_fila_sucia_error PASSED                                                                                            [ 66%]
-test_practica.py::test_cantidad_vacia_es_none PASSED                                                                                      [100%]
+test_practica.py::test_cantidad_vacia_error PASSED                                                                                        [100%]
 
-=============================================================== 3 passed in 0.20s ===============================================================
+=============================================================== 3 passed in 0.28s ===============================================================
 
 ## Salida de ruff
 

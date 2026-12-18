@@ -27,7 +27,7 @@ Sobre el codigo fuente y las pruebas, finalizando sin advertencias ni errores de
 2. `mypy practica.py`
 Sobre el codigo fuente, finalizando con "Success: no issues found" que nos garantiza que no existan discrepancias en el tipado ni tipos 
 ausentes.
-3. `pytest`
+3. `pytest -v --no-header test_practica.py`
 Sobre codigo de las pruebas. Asegura que todos los test pasen (passed), lo cual incluye pruebas	de validacion positiva y capturas de lo errores
 mediante pytest.raises(ValidationError).
 

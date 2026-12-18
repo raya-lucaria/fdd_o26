@@ -47,6 +47,6 @@ def test_fila_sucia_error() -> None:
     with pytest.raises(ValidationError):
         Venta.model_validate(SUCIA)
 
-def test_cantidad_vacia_es_none() -> None:
-    venta = Venta.model_validate(BORDE)
-    assert venta.cantidad is None
+def test_cantidad_vacia_error() -> None:
+    with pytest.raises(ValidationError):
+        Venta.model_validate(BORDE)

@@ -19,40 +19,22 @@ class Venta(BaseModel):
     fecha: date
     tienda: str
     producto: str
-    cantidad: int | None = Field(default = None, gt = 0)
-    # Otra forma de agregar un valor por default y validar con v2
+    cantidad: int = Field(gt=0)
     precio: float = Field(gt = 0)
 
 def lee_filas(ruta: str | Path) -> list[dict[str, Any]]:
     return pl.read_csv(ruta).to_dicts()
 #segun gemini, el metodo de polars es cache-friendly, es mas rapido
 
-def valida(filas: list[dict[str,Any]]) -> list[dict[str,Any]]:
-    buenas = []
-    for fila in filas:
-        try:
-            buenas.append(Venta(**fila).model_dump()) # .dict() a .model_dump()
-        except ValidationError:
-            pass
-    return buenas
-
-"""
-Recomendacion de gemini(comentarios para mi):
-- cambiar Venta(**fila) a Venta.model_validate(fila)
-Razon:
-- ya no se desempaqueta el diccionario para pasar los argumentos por separado.
-En la nueva version, pydantic se lo pasa directamente a su motor interno Rust
-que los revisa sin pasos intermedios.
-
-def valida(filas: list[dict[str,Any]]) -> list[dict[str,Any]]:
+def valida(filas: list[dict[str, Any]]) -> list[dict[str, Any]]:
     buenas = []
     for fila in filas:
         try:
             buenas.append(Venta.model_validate(fila).model_dump())
         except ValidationError:
             pass
-        return buenas
-""" 
+    return buenas
+ 
 def total_por_tienda(buenas:list[dict[str, Any]]) -> pl.DataFrame: # cambio a polars
     return (
     pl.DataFrame(buenas)
